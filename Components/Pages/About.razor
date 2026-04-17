@@ -1,14 +1,13 @@
 @page "/about"
-@rendermode InteractiveServer
 
-<PageTitle>About — Nica</PageTitle>
+<PageTitle>Profile — Nica</PageTitle>
 
 <div class="about-page">
     <header class="about-header">
-        <div class="about-avatar" aria-hidden="true">N</div>
+        <img class="about-avatar-img" src="images/nica-portrait.jpg" width="144" height="144" alt="Nica" />
         <div>
-            <h1>About me</h1>
-            <p class="about-tagline">Designer-minded developer building portfolio-worthy work.</p>
+            <h1>Profile</h1>
+            <p class="about-tagline">Story, music, art — the longer version lives here.</p>
         </div>
     </header>
 
@@ -16,46 +15,56 @@
         <section class="about-block">
             <h2>Story</h2>
             <p>
-                Replace this paragraph with your background: what you care about, how you got into tech,
-                and what you're looking for next. Keep it conversational — visitors remember voice more than buzzwords.
+                I'm Nica, in my <strong>second year of the BSIT</strong> (Bachelor of Science in Information Technology) program at
+                <strong>Cebu Technological University (CTU)</strong>. I grew up in Daanbantayan — from <strong>Daanbantayan Central Elementary School</strong>
+                to <strong>St. Louisse Academy</strong> for high school, then <strong>Dover ACE</strong> for Senior High — and now I'm focused on tech, creativity, and campus life.
+            </p>
+            <p>
+                I'm part of <strong>Huni Ensemble</strong>, an organization at CTU where we <strong>sing together</strong>. It's one of the best ways I connect with people who love music as much as I do.
+            </p>
+            <p>
+                Outside class I still love <strong>singing</strong> on my own and <strong>art</strong>: they're how I recharge, express myself,
+                and practice showing up with confidence.
             </p>
         </section>
 
         <section class="about-block">
-            <h2>Skills</h2>
-            <div class="skill-tags">
-                @foreach (var skill in skills)
+            <h2>Skills &amp; talents</h2>
+            <p class="skills-intro">Self-rated today — not a test score, just how confident I feel in each area.</p>
+            <ul class="skill-bars">
+                @foreach (var s in skills)
                 {
-                    <button type="button"
-                            class="skill-pill @(skill.Highlight ? "skill-pill--accent" : "")"
-                            @onclick="() => ToggleHighlight(skill)">
-                        @skill.Name
-                    </button>
+                    <li class="skill-bar-item">
+                        <div class="skill-bar-header">
+                            <span class="skill-name" id="@($"skill-h-{s.Name}")">@s.Name</span>
+                            <span class="skill-pct">@s.Percent%</span>
+                        </div>
+                        <div class="skill-track-wrap"
+                             role="progressbar"
+                             aria-valuenow="@s.Percent"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuetext="@($"{s.Percent} percent")"
+                             aria-labelledby="@($"skill-h-{s.Name}")">
+                            <div class="skill-track">
+                                <div class="skill-fill" style="width: @(s.Percent)%"></div>
+                            </div>
+                        </div>
+                    </li>
                 }
-            </div>
-            <p class="skill-hint">Click a tag to emphasize it — a small interactive touch for your portfolio.</p>
+            </ul>
         </section>
     </div>
 </div>
 
 @code {
-    private readonly List<SkillItem> skills =
+    private static readonly SkillBar[] skills =
     [
-        new("Blazor / .NET", true),
-        new("HTML & CSS", true),
-        new("REST APIs", false),
-        new("Git", false),
-        new("UI polish", true),
+        new("Singing", 98),
+        new("Drawing", 89),
+        new("Coding", 72),
     ];
 
-    private void ToggleHighlight(SkillItem skill)
-    {
-        skill.Highlight = !skill.Highlight;
-    }
-
-    private sealed class SkillItem(string name, bool highlight)
-    {
-        public string Name { get; } = name;
-        public bool Highlight { get; set; } = highlight;
-    }
+    private sealed record SkillBar(string Name, int Percent);
 }
+

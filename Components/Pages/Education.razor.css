@@ -53,9 +53,9 @@
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    background: var(--np-cream);
+    background: var(--np-surface-page);
     border: 2px solid var(--np-accent);
-    box-shadow: 0 0 0 3px var(--np-surface-page);
+    box-shadow: 0 0 0 3px var(--np-surface-page), 0 0 10px rgba(212, 165, 116, 0.25);
 }
 
 .education-card {

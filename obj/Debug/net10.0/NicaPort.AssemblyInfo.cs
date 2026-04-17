@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NicaPort")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+157f9e15e070b43740a5f25c285cc41097e2bf0c")]
 [assembly: System.Reflection.AssemblyProductAttribute("NicaPort")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NicaPort")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

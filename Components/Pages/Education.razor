@@ -1,54 +1,41 @@
 @page "/education"
-@attribute [StreamRendering]
 
 <PageTitle>Education — Nica</PageTitle>
 
 <div class="education-page">
     <header class="education-header">
         <h1>Education</h1>
-        <p class="education-lead">Learning path, credentials, and the ideas that stuck.</p>
+        <p class="education-lead">From Daanbantayan to CTU — schools that shaped my path.</p>
     </header>
 
-    @if (entries == null)
-    {
-        <p class="education-loading"><em>Loading…</em></p>
-    }
-    else
-    {
-        <ol class="education-timeline">
-            @foreach (var e in entries)
-            {
-                <li class="education-item">
-                    <div class="education-marker" aria-hidden="true"></div>
-                    <div class="education-card">
-                        <span class="education-period">@e.Period</span>
-                        <h2>@e.Title</h2>
-                        <p class="education-org">@e.Organization</p>
-                        <p class="education-detail">@e.Detail</p>
-                    </div>
-                </li>
-            }
-        </ol>
-    }
+    <ol class="education-timeline">
+        @foreach (var e in entries)
+        {
+            <li class="education-item">
+                <div class="education-marker" aria-hidden="true"></div>
+                <div class="education-card">
+                    <span class="education-period">@e.Period</span>
+                    <h2>@e.Title</h2>
+                    <p class="education-org">@e.Organization</p>
+                    <p class="education-detail">@e.Detail</p>
+                </div>
+            </li>
+        }
+    </ol>
 </div>
 
 @code {
-    private EducationEntry[]? entries;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await Task.Delay(400);
-
-        entries =
-        [
-            new("2024 — Present", "Your headline program", "University or bootcamp name",
-                "Summarize focus areas: e.g. software engineering, human-computer interaction, capstone project."),
-            new("2020 — 2024", "Secondary or foundation studies", "School name",
-                "Honors, relevant coursework, or clubs — keep it scannable."),
-            new("Self-directed", "Certifications & workshops", "Various",
-                "List certificates, notable courses, or conferences worth naming."),
-        ];
-    }
+    private readonly EducationEntry[] entries =
+    [
+        new("Present", "BSIT — 2nd year", "Cebu Technological University (CTU)",
+            "Bachelor of Science in Information Technology (BSIT), second year — lectures, labs, and coursework toward the degree."),
+        new("Senior High School", "Senior High School", "Dover ACE",
+            "Completed Senior High School; the bridge that prepared me for university."),
+        new("High school", "High school", "St. Louisse Academy",
+            "Formative years — building habits, friendships, and interests outside the classroom."),
+        new("Elementary", "Elementary", "Daanbantayan Central Elementary School",
+            "Where it all started — early learning and growing up in Daanbantayan."),
+    ];
 
     private sealed record EducationEntry(string Period, string Title, string Organization, string Detail);
 }

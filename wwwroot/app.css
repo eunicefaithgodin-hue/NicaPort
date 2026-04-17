@@ -1,65 +1,73 @@
 :root {
-    --np-ink: #2c221c;
-    --np-ink-soft: #3d322b;
-    --np-muted: #6b5a4d;
-    --np-cream: #faf6f1;
-    --np-surface-page: #f3ebe3;
-    --np-surface: #fffcf8;
-    --np-surface-warm: #ebe0d4;
-    --np-border: #e0d2c4;
-    --np-accent: #a67c52;
-    --np-accent-deep: #6b4c34;
-    --np-accent-soft: #e8d4c0;
-    --np-shadow-sm: 0 1px 2px rgba(44, 34, 28, 0.06);
-    --np-shadow-md: 0 8px 24px rgba(44, 34, 28, 0.1);
+    --np-ink: #ebe3d6;
+    --np-ink-soft: #d4cbbd;
+    --np-muted: #8f8275;
+    --np-cream: #14100e;
+    --np-surface-page: #14100e;
+    --np-surface: #1c1713;
+    --np-surface-warm: #252018;
+    --np-border: #3d342b;
+    --np-accent: #d4a574;
+    --np-accent-deep: #c4945f;
+    --np-accent-soft: rgba(212, 165, 116, 0.18);
+    --np-amber-glow: rgba(236, 192, 130, 0.45);
+    --np-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04);
+    --np-shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
+    --np-mono: "JetBrains Mono", ui-monospace, monospace;
+    --np-display: "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace;
 }
 
 html, body {
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--np-mono);
     background-color: var(--np-surface-page);
     color: var(--np-ink);
 }
 
 a, .btn-link {
-    color: var(--np-accent-deep);
-}
-
-a:hover {
     color: var(--np-accent);
 }
 
+a:hover {
+    color: #e8c896;
+}
+
 .btn-primary {
-    color: var(--np-cream);
-    background: linear-gradient(180deg, #8b6644 0%, var(--np-accent-deep) 100%);
-    border-color: #5a3f2e;
+    color: #1a1410;
+    background: linear-gradient(180deg, #e8c896 0%, var(--np-accent) 100%);
+    border-color: #a67c52;
+    font-family: var(--np-mono);
+    font-weight: 600;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(180deg, #9a7450 0%, #5c4033 100%);
-    border-color: #4a3428;
-    color: var(--np-cream);
+    background: linear-gradient(180deg, #f0d4a8 0%, #d4a574 100%);
+    border-color: #c4945f;
+    color: #1a1410;
 }
 
 .btn-outline-primary {
-    color: var(--np-accent-deep);
-    border-color: var(--np-accent);
+    color: var(--np-accent);
+    border-color: rgba(212, 165, 116, 0.55);
     background: transparent;
+    font-family: var(--np-mono);
+    font-weight: 500;
 }
 
 .btn-outline-primary:hover {
-    color: var(--np-cream);
-    background: var(--np-accent-deep);
-    border-color: var(--np-accent-deep);
+    color: #1a1410;
+    background: rgba(212, 165, 116, 0.22);
+    border-color: var(--np-accent);
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem var(--np-surface), 0 0 0 0.25rem rgba(166, 124, 82, 0.45);
+    box-shadow: 0 0 0 0.1rem var(--np-surface-page), 0 0 0 0.25rem rgba(212, 165, 116, 0.35);
 }
 
 .content {
-    padding-top: 1.5rem;
+    padding-top: 1.75rem;
     padding-bottom: 3rem;
-    max-width: 960px;
+    max-width: 1080px;
+    position: relative;
 }
 
 h1:focus {
@@ -67,15 +75,15 @@ h1:focus {
 }
 
 .valid.modified:not([type=checkbox]) {
-    outline: 1px solid #26b050;
+    outline: 1px solid #5cb85c;
 }
 
 .invalid {
-    outline: 1px solid #e50000;
+    outline: 1px solid #e57373;
 }
 
 .validation-message {
-    color: #e50000;
+    color: #e57373;
 }
 
 .blazor-error-boundary {
