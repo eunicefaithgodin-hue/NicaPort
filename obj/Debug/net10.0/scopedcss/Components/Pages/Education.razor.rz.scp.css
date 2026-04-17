@@ -1,0 +1,97 @@
+.education-page[b-8b30nr18jp] {
+    max-width: 44rem;
+}
+
+.education-header h1[b-8b30nr18jp] {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.education-lead[b-8b30nr18jp] {
+    color: var(--np-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.education-loading[b-8b30nr18jp] {
+    color: var(--np-muted);
+}
+
+.education-timeline[b-8b30nr18jp] {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.education-timeline[b-8b30nr18jp]::before {
+    content: "";
+    position: absolute;
+    left: 0.55rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--np-accent) 0%, var(--np-border) 100%);
+    border-radius: 2px;
+}
+
+.education-item[b-8b30nr18jp] {
+    position: relative;
+    padding-left: 2.25rem;
+    padding-bottom: 1.5rem;
+}
+
+.education-item:last-child[b-8b30nr18jp] {
+    padding-bottom: 0;
+}
+
+.education-marker[b-8b30nr18jp] {
+    position: absolute;
+    left: 0.2rem;
+    top: 0.35rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--np-cream);
+    border: 2px solid var(--np-accent);
+    box-shadow: 0 0 0 3px var(--np-surface-page);
+}
+
+.education-card[b-8b30nr18jp] {
+    background: var(--np-surface);
+    border: 1px solid var(--np-border);
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--np-shadow-sm);
+}
+
+.education-period[b-8b30nr18jp] {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--np-accent-deep);
+    margin-bottom: 0.35rem;
+}
+
+.education-card h2[b-8b30nr18jp] {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    color: var(--np-ink);
+}
+
+.education-org[b-8b30nr18jp] {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    color: var(--np-muted);
+}
+
+.education-detail[b-8b30nr18jp] {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--np-ink-soft);
+}

@@ -1,0 +1,61 @@
+@page "/about"
+@rendermode InteractiveServer
+
+<PageTitle>About — Nica</PageTitle>
+
+<div class="about-page">
+    <header class="about-header">
+        <div class="about-avatar" aria-hidden="true">N</div>
+        <div>
+            <h1>About me</h1>
+            <p class="about-tagline">Designer-minded developer building portfolio-worthy work.</p>
+        </div>
+    </header>
+
+    <div class="about-body">
+        <section class="about-block">
+            <h2>Story</h2>
+            <p>
+                Replace this paragraph with your background: what you care about, how you got into tech,
+                and what you're looking for next. Keep it conversational — visitors remember voice more than buzzwords.
+            </p>
+        </section>
+
+        <section class="about-block">
+            <h2>Skills</h2>
+            <div class="skill-tags">
+                @foreach (var skill in skills)
+                {
+                    <button type="button"
+                            class="skill-pill @(skill.Highlight ? "skill-pill--accent" : "")"
+                            @onclick="() => ToggleHighlight(skill)">
+                        @skill.Name
+                    </button>
+                }
+            </div>
+            <p class="skill-hint">Click a tag to emphasize it — a small interactive touch for your portfolio.</p>
+        </section>
+    </div>
+</div>
+
+@code {
+    private readonly List<SkillItem> skills =
+    [
+        new("Blazor / .NET", true),
+        new("HTML & CSS", true),
+        new("REST APIs", false),
+        new("Git", false),
+        new("UI polish", true),
+    ];
+
+    private void ToggleHighlight(SkillItem skill)
+    {
+        skill.Highlight = !skill.Highlight;
+    }
+
+    private sealed class SkillItem(string name, bool highlight)
+    {
+        public string Name { get; } = name;
+        public bool Highlight { get; set; } = highlight;
+    }
+}

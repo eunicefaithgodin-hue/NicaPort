@@ -1,0 +1,110 @@
+.page[b-qalq143q91] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main[b-qalq143q91] {
+    flex: 1;
+}
+
+.sidebar[b-qalq143q91] {
+    background-image: linear-gradient(165deg, #2a1f18 0%, #4a3428 42%, #5c4033 100%);
+}
+
+.top-row[b-qalq143q91] {
+    background-color: var(--np-surface-page, #faf6f1);
+    border-bottom: 1px solid var(--np-border, #e8dfd4);
+    justify-content: flex-start;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row[b-qalq143q91]  a, .top-row[b-qalq143q91]  .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row[b-qalq143q91]  a:hover, .top-row[b-qalq143q91]  .btn-link:hover {
+        text-decoration: none;
+    }
+
+    .top-row[b-qalq143q91]  a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.top-row-brand[b-qalq143q91] {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--np-muted, #6b5a4d);
+}
+
+.top-row-brand:hover[b-qalq143q91] {
+    color: var(--np-accent-deep, #5c4033);
+}
+
+@media (max-width: 640.98px) {
+    .top-row[b-qalq143q91] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-qalq143q91]  a, .top-row[b-qalq143q91]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page[b-qalq143q91] {
+        flex-direction: row;
+    }
+
+    .sidebar[b-qalq143q91] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-row[b-qalq143q91] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row.auth[b-qalq143q91]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    .top-row[b-qalq143q91], article.content[b-qalq143q91] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+#blazor-error-ui[b-qalq143q91] {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss[b-qalq143q91] {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
